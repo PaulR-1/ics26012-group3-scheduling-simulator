@@ -27,13 +27,14 @@ Executed by Codex on 1 December 2026, Asia/Shanghai. Results below describe actu
 
 ## Calculation checks
 
-`SchedulerChecks` finished with **28 reported cases and 46,801 assertions, all passed**. Raw expected/observed output: `evidence/calculation-tests.txt`. In addition to the sequences below, assertions compare every sample per-process completion, turnaround, waiting and response, every disk step's distance and type, averages, utilization, throughput, and original input order for metric rows.
+`SchedulerChecks` finished with **29 reported cases and 46,882 assertions, all passed**. Raw expected/observed output: `evidence/calculation-tests.txt`. In addition to the sequences below, assertions compare every sample per-process completion, turnaround, waiting and response, every disk step's distance and type, averages, utilization, throughput, and original input order for metric rows.
 
 | Workload | Expected | Observed | Result |
 | --- | --- | --- | --- |
-| Priority CPU sample | Idle 0–2; P1 2–7; P2 7–9; P3 9–10. P1=(7,5,0,0), P2=(9,5,3,3), P3=(10,6,5,5) | Exact sequence and all tuples matched | PASS |
+| Priority CPU sample (Practice Problem 2) | Idle 0–2; P1 2–5; P2 5–7; P3 7–11; P4 11–17; P5 17–18. P1=(5,3,0,0), P2=(7,4,2,2), P3=(11,8,4,4), P4=(17,13,7,7), P5=(18,14,13,13) | Exact sequence and all tuples matched | PASS |
+| Priority on RR sample | Idle 0–2; P1 2–7; P2 7–9; P3 9–10. P1=(7,5,0,0), P2=(9,5,3,3), P3=(10,6,5,5) | Exact sequence and all tuples matched | PASS |
 | RR sample, quantum 2 | Idle 0–2; P1 2–4; P2 4–6; P3 6–7; P1 7–9; P1 9–10. P1=(10,8,3,0), P2=(6,2,0,0), P3=(7,3,2,2) | Exact sequence and all tuples matched | PASS |
-| CPU sample summaries | Priority means 5.333333/2.666667/2.666667; RR 4.333333/1.666667/0.666667; both busy 8, elapsed 10, utilization 80%, throughput 0.3 | Matched within 1e−9 for decimal values; integers exact | PASS |
+| CPU sample summaries | Priority sample means 8.4/5.2/5.2, busy 16, elapsed 18, utilization 88.89%, throughput 5/18; RR 4.333333/1.666667/0.666667, busy 8, elapsed 10, utilization 80%, throughput 0.3 | Matched within 1e−9 for decimal values; integers exact | PASS |
 | Reversed CPU sample rows / repeat calls | Same execution order; metric rows retain entered order; fresh-state reruns agree | Matched | PASS |
 | P10 before P2, both arrival 0/burst 1/priority 3 | Numeric tie: P2 0–1, P10 1–2 in both CPU algorithms | Matched | PASS |
 | Priority P1=(0,4,2), P2=(1,1,0), P3=(7,1,0) | P1 0–4, P2 4–5, Idle 5–7, P3 7–8; busy 6, utilization 75% | Matched; the higher-priority arrival did not interrupt P1 | PASS |

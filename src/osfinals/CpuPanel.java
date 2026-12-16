@@ -183,11 +183,22 @@ final class CpuPanel extends JPanel {
     void loadSample() {
         cancelEditing();
         inputModel.setRowCount(0);
-        countField.setText("3");
         quantumField.setText("2");
-        inputModel.addRow(roundRobin ? new Object[] {1, 2, 5} : new Object[] {1, 2, 5, 2});
-        inputModel.addRow(roundRobin ? new Object[] {2, 4, 2} : new Object[] {2, 4, 2, 1});
-        inputModel.addRow(roundRobin ? new Object[] {3, 4, 1} : new Object[] {3, 4, 1, 1});
+        if (roundRobin) {
+            countField.setText("3");
+            inputModel.addRow(new Object[] {1, 2, 5});
+            inputModel.addRow(new Object[] {2, 4, 2});
+            inputModel.addRow(new Object[] {3, 4, 1});
+        } else {
+            // Practice Problem 2: idle start, a higher-priority arrival while P1 runs,
+            // a priority tie broken by arrival (P3), and a full tie broken by PID (P4, P5).
+            countField.setText("5");
+            inputModel.addRow(new Object[] {1, 2, 3, 2});
+            inputModel.addRow(new Object[] {2, 3, 2, 1});
+            inputModel.addRow(new Object[] {3, 3, 4, 3});
+            inputModel.addRow(new Object[] {4, 4, 6, 3});
+            inputModel.addRow(new Object[] {5, 4, 1, 3});
+        }
         invalidateResult();
         status.setText("Group 03 sample loaded. Every value is editable; press Run to calculate.");
     }

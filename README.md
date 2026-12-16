@@ -38,17 +38,19 @@ Supported workloads: 1–100 CPU processes; 1–1,000 disk requests; at most 5,0
 
 These are the locally designed **Group 03 samples**, not facilitator-provided practice sets. All outputs are calculated from the editable inputs. Tests hold the independent expected answers separately from the application.
 
-CPU input: P1 (arrival 2, burst 5, priority 2), P2 (4, 2, 1), P3 (4, 1, 1); RR quantum 2. Context switches take no time.
+Context switches take no time. Lower priority number = higher priority.
 
-**Priority:** Nothing has arrived at zero, so Idle runs 0–2. At 2 only P1 is ready; its whole burst runs 2–7. P2 and P3 arrive at 4 but cannot interrupt it. At 7 both have priority 1 and arrival 4; numeric PID makes P2 run 7–9, followed by P3 9–10.
+**Priority (Practice Problem 2):** P1 (arrival 2, burst 3, priority 2), P2 (3, 2, 1), P3 (3, 4, 3), P4 (4, 6, 3), P5 (4, 1, 3). Nothing has arrived at zero, so Idle runs 0–2. At 2 only P1 is ready; its whole burst runs 2–5. P2 arrives at 3 with a higher priority but cannot interrupt it. At 5, P2 (priority 1) runs 5–7. At 7, P3, P4 and P5 all have priority 3; P3 arrived earliest and runs 7–11. At 11, P4 and P5 tie on priority and arrival 4; the lower PID makes P4 run 11–17, then P5 17–18.
 
-**Round Robin:** Idle runs 0–2, then P1 uses 2–4. At exactly 4, P2 and P3 join before P1 is requeued, giving P2, P3, P1. P2 finishes 4–6; P3 finishes 6–7; P1 runs 7–9 and then 9–10. Its first start remains 2. Consecutive P1 slices remain distinct in the chart and interval table.
+**Round Robin:** P1 (arrival 2, burst 5), P2 (4, 2), P3 (4, 1); quantum 2. Idle runs 0–2, then P1 uses 2–4. At exactly 4, P2 and P3 join before P1 is requeued, giving P2, P3, P1. P2 finishes 4–6; P3 finishes 6–7; P1 runs 7–9 and then 9–10. Its first start remains 2. Consecutive P1 slices remain distinct in the chart and interval table.
 
 | Algorithm / PID | Completion | Turnaround | Waiting | Response |
 | --- | ---: | ---: | ---: | ---: |
-| Priority P1 | 7 | 5 | 0 | 0 |
-| Priority P2 | 9 | 5 | 3 | 3 |
-| Priority P3 | 10 | 6 | 5 | 5 |
+| Priority P1 | 5 | 3 | 0 | 0 |
+| Priority P2 | 7 | 4 | 2 | 2 |
+| Priority P3 | 11 | 8 | 4 | 4 |
+| Priority P4 | 17 | 13 | 7 | 7 |
+| Priority P5 | 18 | 14 | 13 | 13 |
 | RR P1 | 10 | 8 | 3 | 0 |
 | RR P2 | 6 | 2 | 0 | 0 |
 | RR P3 | 7 | 3 | 2 | 2 |
@@ -57,10 +59,10 @@ Turnaround = completion − arrival; waiting = turnaround − burst; response = 
 
 | Algorithm | Mean turnaround | Mean waiting | Mean response | Busy / elapsed | Utilization | Throughput |
 | --- | ---: | ---: | ---: | --- | ---: | ---: |
-| Priority | 5.33 | 2.67 | 2.67 | 8 / 10 | 80.00% | 0.30 processes/time unit |
+| Priority | 8.40 | 5.20 | 5.20 | 16 / 18 | 88.89% | 0.28 processes/time unit |
 | RR | 4.33 | 1.67 | 0.67 | 8 / 10 | 80.00% | 0.30 processes/time unit |
 
-Both use eight units of CPU time and finish at 10. RR lets P2 start immediately at arrival 4; under Priority it waits until 7. This workload gives RR a lower mean response while preserving total busy time. It does not establish that one algorithm is always better.
+The two modules use different samples, so their numbers are not a head-to-head comparison. Neither sample establishes that one algorithm is always better.
 
 Disk input: N=20, head=10, queue=12, 3, 3, 16, 8.
 

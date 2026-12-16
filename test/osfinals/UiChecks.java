@@ -90,12 +90,13 @@ public final class UiChecks {
         click(panel, "Load Sample Data");
         check(panel.result == null && panel.metricsModel.getRowCount() == 0, name + " load clears outputs");
         click(panel, "Run");
-        check(panel.result != null && panel.result.elapsedTime == 10, name + " sample completion");
-        check(panel.metricsModel.getRowCount() == 3, name + " metrics rows");
-        check(panel.intervalModel.getRowCount() == (panel.roundRobin ? 6 : 4), name + " exact intervals count");
+        check(panel.result != null && panel.result.elapsedTime == (panel.roundRobin ? 10 : 18), name + " sample completion");
+        check(panel.metricsModel.getRowCount() == (panel.roundRobin ? 3 : 5), name + " metrics rows");
+        check(panel.intervalModel.getRowCount() == 6, name + " exact intervals count");
         check(panel.chart.result == panel.result, name + " chart reads same result object");
-        check(panel.summary.getText().contains(panel.roundRobin ? "4.33" : "5.33"), name + " display rounding");
-        check(panel.summary.getText().contains("80.00%") && panel.summary.getText().contains("0.30 processes"), name + " summary units");
+        check(panel.summary.getText().contains(panel.roundRobin ? "4.33" : "8.40"), name + " display rounding");
+        check(panel.summary.getText().contains(panel.roundRobin ? "80.00%" : "88.89%")
+                && panel.summary.getText().contains(panel.roundRobin ? "0.30 processes" : "0.28 processes"), name + " summary units");
         capture(name + "-sample-chart");
         selectTab(panel, "Process metrics");
         capture(name + "-sample-metrics");
@@ -109,7 +110,8 @@ public final class UiChecks {
         ((JTextField) panel.inputTable.getEditorComponent()).setText("6");
         click(panel, "Run");
         check(!panel.inputTable.isEditing(), name + " Run commits active cell");
-        check(panel.result != null && panel.result.elapsedTime == oldCompletion + 1, name + " edited sample recomputed");
+        // RR sample P1 burst 5 -> 6 adds 1; Priority sample P1 burst 3 -> 6 adds 3.
+        check(panel.result != null && panel.result.elapsedTime == oldCompletion + (panel.roundRobin ? 1 : 3), name + " edited sample recomputed");
 
         String[] invalid = {"", "word", "-1", "0", "2147483648"};
         for (String bad : invalid) {
@@ -209,7 +211,7 @@ public final class UiChecks {
         click(panel, "Back");
         click(frame, panel.roundRobin ? "Round Robin" : "Priority");
         click(panel, "Run");
-        check(panel.metricsModel.getRowCount() == 3, name + " navigation/rerun no duplicate rows");
+        check(panel.metricsModel.getRowCount() == (panel.roundRobin ? 3 : 5), name + " navigation/rerun no duplicate rows");
         frame.setSize(900, 680);
         frame.validate();
         capture(name + "-minimum-window");

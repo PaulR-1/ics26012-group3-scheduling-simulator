@@ -25,9 +25,23 @@ public final class SchedulerChecks {
                 new CpuProcess(3, 4, 1, 1));
     }
 
+    // Practice Problem 2, the Priority module's Load Sample Data.
+    private static List<CpuProcess> prioritySample() {
+        return Arrays.asList(new CpuProcess(1, 2, 3, 2), new CpuProcess(2, 3, 2, 1),
+                new CpuProcess(3, 3, 4, 3), new CpuProcess(4, 4, 6, 3), new CpuProcess(5, 4, 1, 3));
+    }
+
     private static void checkCpuSamples() {
+        checkCpu("Priority sample (Practice Problem 2)", PriorityScheduler.simulate(prioritySample()),
+                "Idle:0-2 P1:2-5 P2:5-7 P3:7-11 P4:11-17 P5:17-18",
+                new long[][] {{5, 3, 0, 0}, {7, 4, 2, 2}, {11, 8, 4, 4}, {17, 13, 7, 7}, {18, 14, 13, 13}},
+                42.0 / 5, 26.0 / 5, 26.0 / 5, 16.0 / 18 * 100, 5.0 / 18);
+        List<CpuProcess> reversedPriority = new ArrayList<CpuProcess>(prioritySample());
+        Collections.reverse(reversedPriority);
+        equal("Priority sample unsorted rows", trace(PriorityScheduler.simulate(prioritySample())),
+                trace(PriorityScheduler.simulate(reversedPriority)));
         CpuResult priority = PriorityScheduler.simulate(cpuSample());
-        checkCpu("Priority sample", priority, "Idle:0-2 P1:2-7 P2:7-9 P3:9-10",
+        checkCpu("Priority on RR sample", priority, "Idle:0-2 P1:2-7 P2:7-9 P3:9-10",
                 new long[][] {{7, 5, 0, 0}, {9, 5, 3, 3}, {10, 6, 5, 5}},
                 16.0 / 3, 8.0 / 3, 8.0 / 3, 80, 0.3);
         CpuResult robin = RoundRobinScheduler.simulate(cpuSample(), 2);
